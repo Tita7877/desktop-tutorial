@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TitaVpnCL — Политика конфиденциальности</title>
+  <style>
+    :root { color-scheme: dark; --bg:#050a15; --card:#0b1526; --text:#e8f4ff; --muted:#8fa7c0; --cyan:#22d3ee; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(circle at 20% 0%,#0d3b52 0,#050a15 45%); color:var(--text); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    main { max-width:820px; margin:0 auto; padding:56px 22px 80px; }
+    .logo { width:72px; height:72px; border-radius:18px; display:block; margin-bottom:22px; }
+    h1 { font-size:34px; line-height:1.15; margin:0 0 8px; letter-spacing:-.5px; }
+    h2 { font-size:20px; margin:34px 0 10px; color:#f3fbff; }
+    p, li { color:var(--muted); }
+    strong { color:var(--text); }
+    a { color:var(--cyan); }
+    .meta { color:#5c748e; font-size:14px; margin-bottom:28px; }
+    .card { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:20px 22px; margin-top:26px; }
+    ul { padding-left:22px; }
+    .badge { display:inline-block; color:var(--cyan); border:1px solid rgba(34,211,238,.3); background:rgba(34,211,238,.08); border-radius:999px; padding:4px 10px; font-size:12px; letter-spacing:.4px; }
+    footer { color:#5c748e; font-size:13px; margin-top:46px; border-top:1px solid rgba(255,255,255,.07); padding-top:18px; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="./icon-512.png" alt="TitaVpnCL">
+  <span class="badge">TitaVpnCL</span>
+  <h1>Политика конфиденциальности</h1>
+  <p class="meta">Дата вступления в силу: 19 декабря 2026 г.<br>
+  Разработчик: TODO: имя/название разработчика · Контакт: TODO: email поддержки</p>
+
+  <p>TitaVpnCL — клиент для подключения к VPN/прокси-серверам, которые пользователь
+  добавляет самостоятельно. Приложение не содержит встроенных серверов, не продаёт
+  подписки и не имеет собственного backend-сервера.</p>
+
+  <h2>Какие данные обрабатывает приложение</h2>
+  <ul>
+    <li><strong>Конфигурации и подписки.</strong> Ссылки VLESS/VMess/Trojan/Shadowsocks,
+      JSON-конфиги, URL подписок и названия профилей сохраняются локально на устройстве
+      (Android SharedPreferences / iOS UserDefaults + App Group).</li>
+    <li><strong>Настройки.</strong> Параметры маршрутизации, DNS, Mux, анти-DPI и IPv6
+      сохраняются локально.</li>
+    <li><strong>Сетевые запросы.</strong> При добавлении подписки приложение запрашивает
+      указанный пользователем URL. VPN-трафик передаётся на сервер, выбранный
+      пользователем.</li>
+    <li><strong>Диагностические логи.</strong> Логи ядра хранятся только локально и не
+      отправляются разработчику.</li>
+  </ul>
+  <p>Приложение <strong>не собирает</strong> историю посещений, содержимое трафика,
+  контакты, геолокацию, рекламные идентификаторы и не использует аналитику.</p>
+
+  <h2>Передача данных третьим лицам</h2>
+  <p>Разработчик не получает и не передаёт данные пользователя. При использовании
+  подписки или VPN-сервера третьей стороны действуют политики этого провайдера.
+  Приложение не продаёт данные и не использует их для рекламы.</p>
+
+  <h2>Разрешения</h2>
+  <ul>
+    <li><strong>VPN (VpnService / Network Extension)</strong> — создание системного
+      туннеля, основная функция приложения.</li>
+    <li><strong>Уведомления</strong> — состояние VPN и кнопка отключения.</li>
+    <li><strong>Интернет</strong> — загрузка подписок и работа туннеля.</li>
+    <li><strong>Локальная сеть (Android 16+)</strong> — прямой доступ к устройствам
+      локальной сети при включённой маршрутизации.</li>
+  </ul>
+
+  <h2>Безопасность</h2>
+  <p>Конфигурации хранятся в приватном хранилище приложения. Android-бэкап отключён.
+  Для TLS используется проверка сертификатов; режим «allow insecure» применяется только
+  если пользователь сам включил его в конфиге. Ни один клиент не может гарантировать
+  анонимность при использовании недоверенного сервера.</p>
+
+  <h2>Дети</h2>
+  <p>Приложение не предназначено для детей младше 13 лет (рекомендуемая аудитория — 18+)
+  и не собирает данные о детях.</p>
+
+  <h2>Изменения политики</h2>
+  <p>Актуальная версия публикуется по постоянному URL. При существенных изменениях дата
+  вступления в силу обновляется.</p>
+
+  <h2>Контакты</h2>
+  <p>По вопросам конфиденциальности: TODO: email.</p>
+
+  <footer>© 2026 TitaVpnCL. Политика относится только к приложению TitaVpnCL и не
+  заменяет политики VPN/подписочных провайдеров, которых выбирает пользователь.</footer>
+</main>
+</body>
+</html>

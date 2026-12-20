@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TitaVpnCL — VPN-клиент для Android, TV и Windows</title>
+<meta name="description" content="TitaVpnCL — VPN-клиент на Xray-core и sing-box. Android, Android TV и Windows. VLESS, Reality, Hysteria2, TUIC, WireGuard, подписки и системный прокси.">
+<meta property="og:title" content="TitaVpnCL — VPN-клиент для Android, TV и Windows">
+<meta property="og:description" content="Настоящие Xray-core и sing-box. Подписки, Reality, Hysteria2 и системный прокси. Без рекламы и телеметрии.">
+<meta property="og:image" content="assets/banner.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Rubik;src:url(assets/Rubik.ttf) format('truetype');font-weight:300 900;font-display:swap}
+:root{
+  --bg:#050b14; --bg2:#07111d; --panel:rgba(255,255,255,.045);
+  --panel2:rgba(255,255,255,.07); --line:rgba(255,255,255,.10);
+  --cyan:#22d3ee; --cyan-soft:#67e8f9; --indigo:#818cf8;
+  --text:#eef7ff; --muted:#93a8bd; --faint:#6c8299;
+  --radius:24px; --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:Rubik,system-ui,-apple-system,Segoe UI,sans-serif;
+  line-height:1.55;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 8% -10%,rgba(34,211,238,.16),transparent 60%),
+    radial-gradient(800px 600px at 92% 8%,rgba(129,140,248,.13),transparent 60%),
+    radial-gradient(900px 700px at 50% 110%,rgba(14,165,233,.10),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 75%);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--wrap),calc(100% - 40px));margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(5,11,20,.66);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.2px}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 1px rgba(34,211,238,.25),0 8px 24px rgba(34,211,238,.12)}
+.brand span{font-size:17px}
+.nav-links{display:flex;gap:26px;margin-left:auto;color:var(--muted);font-size:14px}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--cyan-soft)}
+.nav-cta{display:flex;align-items:center;gap:10px;margin-left:8px}
+.nav-version{font-size:11px;color:var(--cyan-soft);border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.08);padding:5px 9px;border-radius:9px;letter-spacing:.4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 20px;border-radius:14px;font-weight:600;font-size:14px;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#67e8f9,#22d3ee 45%,#38bdf8);color:#04111c;box-shadow:0 12px 34px rgba(34,211,238,.25)}
+.btn-primary:hover{box-shadow:0 18px 44px rgba(34,211,238,.34)}
+.btn-ghost{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-sm{height:40px;padding:0 15px;font-size:13px;border-radius:11px}
+.btn svg{width:17px;height:17px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:2.2px;color:var(--cyan-soft);text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);border-radius:2px}
+h1{font-size:clamp(42px,5.2vw,72px);line-height:1.02;letter-spacing:-2.2px;margin:0 0 20px;font-weight:800}
+h1 .grad{background:linear-gradient(100deg,#fff 10%,#a5f3fc 45%,#a5b4fc 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);max-width:600px;margin:0 0 30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;color:var(--faint);font-size:12.5px}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+/* phone */
+.hero-visual{position:relative;display:flex;justify-content:center;min-height:600px}
+.hero-visual::before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%);filter:blur(20px);top:20px}
+.phone{position:relative;width:300px;border-radius:44px;padding:8px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(34,211,238,.28);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 80px rgba(34,211,238,.14);animation:float 7s ease-in-out infinite}
+.phone img{border-radius:37px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:rgba(7,17,29,.82);border:1px solid rgba(34,211,238,.22);box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:12px;color:var(--cyan-soft);backdrop-filter:blur(10px)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.chip.one{top:74px;left:-8px}
+.chip.two{top:210px;right:-14px;color:#c7d2fe;border-color:rgba(129,140,248,.28)}
+.chip.three{bottom:96px;left:-22px}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.chip.one{animation:float2 5.5s ease-in-out infinite}
+.chip.two{animation:float2 6.5s ease-in-out infinite reverse}
+.chip.three{animation:float2 7.5s ease-in-out infinite}
+
+/* sections */
+section{position:relative;padding:74px 0}
+.section-head{max-width:720px;margin-bottom:38px}
+.section-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 12px}
+.section-head p{color:var(--muted);margin:0;font-size:15.5px}
+.kicker{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan-soft);font-weight:600;margin-bottom:12px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.stat{padding:22px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.stat b{display:block;font-size:30px;letter-spacing:-1px;background:linear-gradient(120deg,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--faint)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;padding:26px;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.30);background:linear-gradient(160deg,rgba(34,211,238,.07),rgba(255,255,255,.03))}
+.card .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.22);color:var(--cyan-soft);margin-bottom:16px}
+.card .ico svg{width:22px;height:22px}
+.card h3{margin:0 0 8px;font-size:16px;letter-spacing:-.2px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots::-webkit-scrollbar{height:8px}
+.shots::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+.shot{flex:0 0 238px;scroll-snap-align:start}
+.shot img{border-radius:26px;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .25s,border-color .25s}
+.shot:hover img{transform:translateY(-6px);border-color:rgba(34,211,238,.35)}
+.shot p{margin:10px 2px 0;font-size:12px;color:var(--faint)}
+
+/* downloads */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dl{padding:24px;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);display:flex;flex-direction:column}
+.dl-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.os{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.6px;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.25);color:var(--cyan-soft)}
+.dl h3{margin:0;font-size:17px}
+.dl .sub{font-size:11.5px;color:var(--faint)}
+.file{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;font-size:12.5px;transition:border-color .18s,background .18s}
+.file:hover{border-color:rgba(34,211,238,.28);background:rgba(34,211,238,.05)}
+.file .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .size{color:var(--faint);font-size:11px}
+.file .arrow{color:var(--cyan-soft);font-size:15px}
+.dl .btn{margin-top:auto;width:100%}
+.note{margin-top:14px;font-size:11.5px;color:var(--faint);display:flex;gap:8px;align-items:flex-start}
+.note b{color:var(--muted);font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:26px 24px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:12px;font-weight:700;color:var(--cyan-soft);letter-spacing:1px}
+.step h3{margin:10px 0 7px;font-size:16px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:900px}
+details{border-radius:16px;background:var(--panel);border:1px solid var(--line);padding:0 18px;transition:border-color .2s}
+details[open]{border-color:rgba(34,211,238,.25)}
+summary{cursor:pointer;list-style:none;padding:17px 0;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan-soft);font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 17px;color:var(--muted);font-size:13px}
+
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:42px 0 30px;margin-top:30px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot .brand{margin-bottom:10px}
+.foot p{margin:0;color:var(--faint);font-size:12px;max-width:430px}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot-links a:hover{color:var(--cyan-soft)}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--faint);font-size:11.5px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero{padding-top:52px}
+  .hero-visual{min-height:560px;order:2}
+  .nav-links{display:none}
+  .grid,.dl-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .nav .wrap{height:64px;gap:12px}
+  .brand span{font-size:15px}
+  .nav-version{display:none}
+  .nav-cta .btn span{display:none}
+  .hero{padding-top:38px}
+  .hero-actions .btn{width:100%}
+  .grid,.dl-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .phone{width:260px}
+  .hero-visual{min-height:520px}
+  .chip.one{left:-2px}.chip.two{right:-4px}.chip.three{left:0}
+  .foot{flex-direction:column}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="TitaVpnCL"><span>TitaVpnCL</span></a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#screens">Скриншоты</a>
+      <a href="#download">Скачать</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-version">v1.0.7</span>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Tita7877/desktop-tutorial" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-1.9c-3.12.68-3.78-1.5-3.78-1.5-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.1-1.25-5.1-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.79 1.16 1.79 1.16 3.02 0 4.31-2.61 5.26-5.11 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">VPN · Xray · sing-box</div>
+        <h1>Твой интернет.<br><span class="grad">Твои правила.</span></h1>
+        <p class="lead">TitaVpnCL — настоящий VPN-клиент для Android, Android TV и Windows. Xray-core и sing-box внутри: VLESS, Reality, Hysteria2, TUIC, WireGuard, подписки и системный прокси.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-Setup.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Скачать для Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-arm64-v8a.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M10 18h4"/></svg>
+            Android APK
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-tv-arm64-v8a.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Android TV
+          </a>
+        </div>
+        <div class="meta">
+          <span><i class="dot"></i> v1.0.7 · stable</span>
+          <span>Без рекламы</span>
+          <span>Без телеметрии</span>
+          <span>Ваши серверы</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone"><img src="assets/phone-01-home.png" alt="TitaVpnCL на Android — главный экран"></div>
+        <div class="chip one"><i></i> Reality</div>
+        <div class="chip two"><i></i> Hysteria2</div>
+        <div class="chip three"><i></i> Системный прокси</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>2</b><span>ядра: Xray + sing-box</span></div>
+        <div class="stat"><b>9+</b><span>протоколов и транспортов</span></div>
+        <div class="stat"><b>3</b><span>платформы: Android, TV, Windows</span></div>
+        <div class="stat"><b>0</b><span>рекламы и телеметрии</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Возможности</div>
+        <h2>Всё, что нужно для стабильного соединения</h2>
+        <p>Настоящие ядра, а не имитация. Один интерфейс и одни профили на телефоне, телевизоре и компьютере.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Два настоящих ядра</h3>
+          <p>Xray-core для Reality, XHTTP и JSON-профилей Happ/v2rayTun. sing-box для Hysteria2, TUIC, WireGuard и AnyTLS.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3>Быстрые протоколы</h3>
+          <p>VLESS, VMess, Trojan, Shadowsocks, SOCKS5, Hysteria2, TUIC, WireGuard, AnyTLS. TCP, WS, gRPC, HTTPUpgrade, XHTTP.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="12" r="2"/><circle cx="20" cy="7" r="2"/><circle cx="19" cy="17" r="2"/></svg></div>
+          <h3>Подписки и профили</h3>
+          <p>Несколько подписок отдельными группами, скрытие городов, авто-пинг, обновление одной кнопкой и защита от дубликатов.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9Z"/></svg></div>
+          <h3>Обход DPI</h3>
+          <p>REALITY, uTLS-отпечаток Chrome, фрагментация TLS Hello/TCP, DoH и блокировка IPv6-утечек.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Android TV</h3>
+          <p>Тот же APK: leanback-запуск, баннер, боковое меню и управление пультом. QR скрывается, если камеры нет.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 19h20"/></svg></div>
+          <h3>Windows-клиент</h3>
+          <p>Локальный SOCKS5/HTTP на 127.0.0.1:2080, автоматический системный прокси и TUN-режим от администратора.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Скриншоты</div>
+        <h2>Тёмная полярная тема и танцующий пингвин</h2>
+        <p>Пять экранов: главная, добавление конфига, группы подписок, выбор сервера и настройки ядра.</p>
+      </div>
+      <div class="shots reveal">
+        <figure class="shot"><img src="assets/phone-01-home.png" alt="Главный экран"><figcaption>Главная</figcaption></figure>
+        <figure class="shot"><img src="assets/phone-02-add.png" alt="Добавление конфига"><figcaption>Добавление</figcaption></figure>
+        <figure class="shot"><img src="assets/phone-03-profiles.png" alt="Конфиги и подписки"><figcaption>Конфиги</figcaption></figure>
+        <figure class="shot"><img src="assets/phone-04-subscriptions.png" alt="Выбор сервера"><figcaption>Серверы</figcaption></figure>
+        <figure class="shot"><img src="assets/phone-05-settings.png" alt="Настройки"><figcaption>Настройки</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Скачать</div>
+        <h2>Одна версия — три платформы</h2>
+        <p>Все файлы подписаны и проверены. Windows-установщик не требует прав администратора; TUN — по желанию.</p>
+      </div>
+      <div class="dl-grid">
+        <article class="dl reveal">
+          <div class="dl-head"><div class="os">WIN</div><div><h3>Windows</h3><div class="sub">10/11 · x64</div></div></div>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-Setup.exe"><span class="name">TitaVpnCL-Setup.exe</span><span class="size">40 МБ</span><span class="arrow">↓</span></a>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-windows-x64.zip"><span class="name">Portable .zip</span><span class="size">58 МБ</span><span class="arrow">↓</span></a>
+          <a class="btn btn-primary" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-Setup.exe">Скачать установщик</a>
+          <div class="note"><b>Совет:</b> если SmartScreen предупредит — «Подробнее» → «Выполнить всё равно».</div>
+        </article>
+        <article class="dl reveal">
+          <div class="dl-head"><div class="os">AND</div><div><h3>Android</h3><div class="sub">7.0+ · телефоны и планшеты</div></div></div>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-arm64-v8a.apk"><span class="name">arm64-v8a.apk</span><span class="size">130 МБ</span><span class="arrow">↓</span></a>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-armeabi-v7a.apk"><span class="name">armeabi-v7a.apk</span><span class="size">121 МБ</span><span class="arrow">↓</span></a>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-universal.apk"><span class="name">universal.apk</span><span class="size">360 МБ</span><span class="arrow">↓</span></a>
+          <a class="btn btn-primary" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-arm64-v8a.apk">Скачать APK</a>
+          <div class="note"><b>Play:</b> AAB готов; публикация в Google Play требует аккаунта разработчика.</div>
+        </article>
+        <article class="dl reveal">
+          <div class="dl-head"><div class="os">TV</div><div><h3>Android TV</h3><div class="sub">TV и приставки · D-pad</div></div></div>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-tv-arm64-v8a.apk"><span class="name">tv-arm64-v8a.apk</span><span class="size">130 МБ</span><span class="arrow">↓</span></a>
+          <a class="file" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-tv-armeabi-v7a.apk"><span class="name">tv-armeabi-v7a.apk</span><span class="size">121 МБ</span><span class="arrow">↓</span></a>
+          <a class="btn btn-primary" href="https://github.com/Tita7877/desktop-tutorial/releases/latest/download/TitaVpnCL-1.0.7-tv-arm64-v8a.apk">Скачать для TV</a>
+          <div class="note"><b>Установка:</b> adb install, Downloader или USB-флешка.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Быстрый старт</div>
+        <h2>Три шага до туннеля</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Установите</h3><p>Запустите setup.exe на Windows или установите APK на телефон/ТВ.</p></div>
+        <div class="step reveal"><h3>Добавьте конфиг</h3><p>Нажмите «+» и вставьте ссылку, подписку, QR или данные из буфера.</p></div>
+        <div class="step reveal"><h3>Подключитесь</h3><p>Нажмите на пингвина. Разрешите VPN — и туннель поднят.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">FAQ</div>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Приложение бесплатное?</summary><p>Да. TitaVpnCL не содержит рекламы, подписок и телеметрии. Нужен только ваш сервер или подписка вашей панели.</p></details>
+        <details><summary>Почему два ядра?</summary><p>Xray лучше подходит для Reality, XHTTP и JSON-профилей Happ/v2rayTun. sing-box поддерживает Hysteria2, TUIC, WireGuard и AnyTLS. Ядро переключается в настройках.</p></details>
+        <details><summary>На Windows нужен администратор?</summary><p>Нет для установки и системного прокси. Права администратора нужны только для TUN-режима (весь трафик через виртуальный адаптер).</p></details>
+        <details><summary>Почему SmartScreen предупреждает?</summary><p>Установщик и приложение не подписаны платным сертификатом code-signing. Нажмите «Подробнее» → «Выполнить всё равно» или соберите из исходников.</p></details>
+        <details><summary>Можно ли скрыть города в подписке?</summary><p>Да. В «Конфигах» нажмите на заголовок подписки — группа свернётся, состояние запомнится. Поиск покажет все профили.</p></details>
+        <details><summary>Есть ли версия для macOS и Linux?</summary><p>Исходники и desktop-движок общие; сборка описана в docs/DESKTOP_BUILD.md. Готовый установщик сейчас для Windows x64.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="assets/icon.png" alt=""><span>TitaVpnCL</span></a>
+        <p>VPN-клиент для ваших собственных серверов. Xray-core + sing-box. Android, Android TV, Windows. Без рекламы и телеметрии.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/Tita7877/desktop-tutorial" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Tita7877/desktop-tutorial/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Tita7877/desktop-tutorial/blob/main/docs/DESKTOP_BUILD.md" target="_blank" rel="noopener">Сборка</a>
+        <a href="https://github.com/Tita7877/desktop-tutorial/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year">2026</span> TitaVpnCL. Сделано с пингвином.</span>
+      <span>Соблюдайте законы своей страны и правила серверов.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+if (location.search.includes('static')) document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+</script>
+</body>
+</html>
