@@ -1,0 +1,86 @@
+name: Баг
+description: Что-то не работает — приложение, подключение, импорт или установка
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. **Не прикладывайте** UUID, пароли, приватные ключи
+        и рабочие ссылки подписок — удалите их из логов.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Android (телефон/планшет)
+        - Android TV
+        - Windows
+        - iOS
+        - macOS / Linux (сборка из исходников)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия TitaVpnCL
+      placeholder: "1.0.7"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: core
+    attributes:
+      label: Ядро
+      options:
+        - Xray
+        - sing-box
+        - Не знаю
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыл ...
+        2. Нажал ...
+        3. Получил ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи ядра
+      description: "«Логи ядра» → «Скопировать» или `%APPDATA%\\TitaVpnCL\\engine.log`. Удалите приватные данные."
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я удалил UUID, пароли, ключи и ссылки подписок из логов
+          required: true
+        - label: Я проверил, что сервер доступен без VPN / на другом клиенте
+          required: false
+        - label: Я использую последнюю версию из Releases
+          required: false

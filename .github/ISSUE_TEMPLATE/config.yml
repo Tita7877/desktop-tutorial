@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Лендинг и инструкции
+    url: https://tita7877.github.io/desktop-tutorial/
+    about: Скачивание, установка, возможности и FAQ
+  - name: Последний релиз
+    url: https://github.com/Tita7877/desktop-tutorial/releases/latest
+    about: APK, AAB, setup.exe и SHA-256
+  - name: Документация
+    url: https://github.com/Tita7877/desktop-tutorial/tree/main/docs
+    about: Архитектура, Android TV, desktop-сборка, iOS

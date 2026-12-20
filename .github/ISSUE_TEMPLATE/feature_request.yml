@@ -1,0 +1,50 @@
+name: Идея / улучшение
+description: Предложить функцию, протокол, платформу или улучшение UI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Подключение / ядро
+        - Импорт и подписки
+        - Android / Android TV
+        - Windows / macOS / Linux
+        - Интерфейс и дизайн
+        - Документация
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает?
+      placeholder: "Сейчас приходится ..., хотелось бы ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+      description: Что вы пробовали или какие есть обходные пути?
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я проверил, что такой идеи ещё нет в issues
+          required: true
+        - label: Это не запрос на добавление чужих серверов/подписок
+          required: true

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tita7877.github.io/desktop-tutorial/sitemap.xml
