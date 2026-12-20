@@ -1,21 +1,24 @@
+![TitaVpnCL — VPN-клиент для Android, Android TV и Windows](https://raw.githubusercontent.com/Tita7877/desktop-tutorial/main/assets/branding/github-banner.png)
+
 # TitaVpnCL 1.0.7 — релиз
 
 VPN-клиент на Xray-core и sing-box для Android, Android TV и Windows.
+Без рекламы, аналитики и собственного сервера.
 
-## Файлы
+## Скачать
 
-| Файл | Назначение |
-|---|---|
-| TitaVpnCL-Setup.exe | Установщик Windows 10/11 x64 (рекомендуется) |
-| TitaVpnCL-1.0.7-windows-x64.zip | Портативная Windows-версия |
-| TitaVpnCL-1.0.7-arm64-v8a.apk | Android, современные телефоны |
-| TitaVpnCL-1.0.7-armeabi-v7a.apk | Android, старые 32-битные устройства |
-| TitaVpnCL-1.0.7-universal.apk | Android, все архитектуры |
-| TitaVpnCL-1.0.7-tv-arm64-v8a.apk | Android TV, современные приставки |
-| TitaVpnCL-1.0.7-tv-armeabi-v7a.apk | Android TV, старые приставки |
-| TitaVpnCL-1.0.7-play.aab | Google Play (загрузка в Play Console) |
+| Платформа | Файл | Размер |
+|---|---|---|
+| **Windows 10/11 x64** | [TitaVpnCL-Setup.exe](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-Setup.exe) | 40,5 МБ |
+| **Windows portable** | [TitaVpnCL-1.0.7-windows-x64.zip](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-windows-x64.zip) | 57,8 МБ |
+| **Android arm64** | [TitaVpnCL-1.0.7-arm64-v8a.apk](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-arm64-v8a.apk) | 129,7 МБ |
+| **Android armeabi-v7a** | [TitaVpnCL-1.0.7-armeabi-v7a.apk](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-armeabi-v7a.apk) | 121,3 МБ |
+| **Android universal** | [TitaVpnCL-1.0.7-universal.apk](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-universal.apk) | 359,4 МБ |
+| **Android TV arm64** | [TitaVpnCL-1.0.7-tv-arm64-v8a.apk](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-tv-arm64-v8a.apk) | 129,7 МБ |
+| **Android TV armeabi-v7a** | [TitaVpnCL-1.0.7-tv-armeabi-v7a.apk](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-tv-armeabi-v7a.apk) | 121,3 МБ |
+| **Google Play** | [TitaVpnCL-1.0.7-play.aab](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/TitaVpnCL-1.0.7-play.aab) | 236,1 МБ |
 
-SHA-256 всех файлов — в `SHA256SUMS.txt`.
+SHA-256 всех файлов — в [SHA256SUMS.txt](https://github.com/Tita7877/desktop-tutorial/releases/download/v1.0.7/SHA256SUMS.txt).
 
 ## Что нового в 1.0.7
 
@@ -73,3 +76,7 @@ Get-FileHash .\TitaVpnCL-Setup.exe -Algorithm SHA256
 
 Без рекламы, аналитики и собственного сервера. Конфиги хранятся только на
 устройстве. VPN-трафик идёт напрямую на выбранный вами сервер.
+
+---
+
+⭐ Если TitaVpnCL полезен — поставьте звезду репозиторию. Это помогает проекту.
