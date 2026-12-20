@@ -4,6 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/Tita7877/desktop-tutorial/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Tita7877/desktop-tutorial?style=flat-square&color=22d3ee&label=release"></a>
+  <img alt="Stars" src="https://img.shields.io/github/stars/Tita7877/desktop-tutorial?style=flat-square&color=22d3ee&label=stars">
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/Tita7877/desktop-tutorial/total?style=flat-square&color=818cf8&label=downloads">
   <img alt="Android" src="https://img.shields.io/badge/Android-7.0%2B-22d3ee?style=flat-square&logo=android&logoColor=white">
   <img alt="Android TV" src="https://img.shields.io/badge/Android_TV-leanback-22d3ee?style=flat-square&logo=androidtv&logoColor=white">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11_x64-22d3ee?style=flat-square&logo=windows&logoColor=white">
