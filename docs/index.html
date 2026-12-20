@@ -437,6 +437,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:42px 0 30px;margin-top
         <a href="https://github.com/Tita7877/desktop-tutorial" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/Tita7877/desktop-tutorial/releases/latest" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/Tita7877/desktop-tutorial/blob/main/docs/DESKTOP_BUILD.md" target="_blank" rel="noopener">Сборка</a>
+        <a href="https://github.com/Tita7877/desktop-tutorial/stargazers" target="_blank" rel="noopener">⭐ Звезда</a>
+        <a href="#" onclick="shareApp();return false;">Поделиться</a>
         <a href="https://github.com/Tita7877/desktop-tutorial/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>
       </div>
     </div>
@@ -449,6 +451,18 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:42px 0 30px;margin-top
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+async function shareApp() {
+  const data = {
+    title: 'TitaVpnCL',
+    text: 'VPN-клиент на Xray-core и sing-box для Android, Android TV и Windows',
+    url: location.href
+  };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(location.href);
+    alert('Ссылка скопирована');
+  } catch (_) {}
+}
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }, { threshold: 0.12 });
